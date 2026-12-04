@@ -1,0 +1,478 @@
+/* Diageo · landing de démo (test E6)
+   Style « Voyant » : fond noir, lueur de braise, panneaux en arc (fiche molithra de la bibliothèque).
+   Trois couleurs : nuit, crème, braise ; les nuances sont des transparences de ces trois couleurs.
+   L'ambre n'est que la lumière de la braise (voyant, lueur). Corps de page : le trajet. */
+
+/* ---------- Police ---------- */
+@font-face {
+  font-family: "Geologica";
+  src: url("polices/geologica.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ---------- Jetons ---------- */
+:root {
+  /* les trois couleurs */
+  --noir: #070403;
+  --creme: #f3e6d8;
+  --braise: #ff6a1a;
+  /* leurs nuances */
+  --noir-2: #0e0805;
+  --noir-3: #150c07;
+  --ambre: #ff9a3d;
+  --texte: var(--creme);
+  --texte-2: rgb(243 230 216 / 0.74);
+  --texte-3: rgb(243 230 216 / 0.56);
+  --filet: rgb(243 230 216 / 0.14);
+  --filet-fort: rgb(243 230 216 / 0.3);
+  --verre: rgb(243 230 216 / 0.04);
+  --zebre: rgb(243 230 216 / 0.05);
+  --ombre: 0 24px 48px -24px rgb(7 4 3 / 0.9);
+
+  --police: "Geologica", system-ui, sans-serif;
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-m: 1.0625rem;
+  --t-l: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  --t-xl: clamp(2.125rem, 1.4rem + 3.6vw, 4.25rem);
+
+  --e-1: 0.5rem;
+  --e-2: 1rem;
+  --e-3: 1.5rem;
+  --e-4: 2.5rem;
+  --e-5: 4rem;
+  --e-6: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  --rayon: 1.25rem;
+  --rayon-pilule: 999px;
+  --mesure: 38rem;
+  --sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--filet-fort) var(--noir); }
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: var(--t-m);
+  line-height: 1.55;
+  font-weight: 330;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--braise); color: var(--noir); }
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+p, dd { text-wrap: pretty; }
+h1, h2 { font-weight: 420; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+h3 { text-wrap: balance; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+main > section { padding-inline: var(--e-3); }
+.chiffre { font-variant-numeric: tabular-nums; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: absolute; inset: 0 0 auto 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e-2);
+  padding: var(--e-2) var(--e-3);
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-weight: 560; letter-spacing: -0.01em; text-decoration: none;
+}
+.logo-voyant { width: 1.6rem; height: 1rem; fill: var(--braise); }
+.nav-action {
+  display: inline-block;
+  font-size: var(--t-s); text-decoration: none;
+  padding: 0.55rem 1rem; border-radius: var(--rayon-pilule);
+  border: 1px solid var(--ambre);
+  background: linear-gradient(180deg, var(--ambre), var(--braise) 70%); color: var(--noir); font-weight: 520;
+  transition: filter 0.3s var(--sortie);
+}
+.nav-action:hover { filter: brightness(1.08); }
+@media (max-width: 40rem) { .nav-action { padding: 0.45rem 0.8rem; font-size: var(--t-xs); } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; isolation: isolate;
+  min-height: 100svh;
+  display: grid; align-content: end; justify-items: center; gap: var(--e-4);
+  padding-block: 7rem var(--e-5);
+  overflow: hidden;
+  text-align: center;
+}
+.hero::after {
+  /* le bas de la photo fond dans la nuit, sous le titre */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, transparent 30%, rgb(7 4 3 / 0.82) 58%, var(--noir) 78%);
+}
+/* la photo du tableau de bord (Higgsfield, prompts dans images/*.txt) : 4b sur ordinateur, 4a sur mobile */
+.hero-photo { position: absolute; inset: 0; z-index: -2; }
+.hero-image {
+  width: 100%; height: 68%;
+  object-fit: cover; object-position: center 30%;
+}
+@media (min-width: 40rem) {
+  /* la lumière du tableau de bord remonte jusque sous le titre */
+  .hero-image { height: 100%; object-position: center top; }
+  .hero::after { background: linear-gradient(180deg, transparent 42%, rgb(7 4 3 / 0.55) 62%, var(--noir) 88%); }
+}
+@media (max-width: 40rem) {
+  .hero { padding-top: calc(3.5rem + 22svh); gap: var(--e-3); }
+  .porte { padding: 0.85rem 1rem; }
+  .hero-image { height: 48%; object-position: center 40%; }
+  .hero-texte { gap: var(--e-2); }
+}
+
+/* signature : le voyant de la photo s'allume, vacille une fois, puis reste allumé */
+.hero-image { animation: allumage 2.4s var(--sortie) 0.2s both; }
+@keyframes allumage {
+  0% { filter: brightness(0.12) saturate(0.6); }
+  18% { filter: brightness(1.05) saturate(1); }
+  26% { filter: brightness(0.35) saturate(0.8); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+.hero-texte { display: grid; justify-items: center; gap: var(--e-3); max-width: 46rem; }
+@media (min-width: 40rem) {
+  /* le titre passe sous la photo, et les deux options restent dans le premier écran */
+  .hero { gap: var(--e-3); padding-bottom: var(--e-4); }
+  .hero-texte { max-width: 60rem; gap: var(--e-2); }
+}
+.hero h1 { font-size: var(--t-xl); }
+.h1-suite { display: block; }
+.insecable { white-space: nowrap; }
+.chapo { color: var(--texte-2); max-width: 32rem; }
+
+/* ---------- Les deux portes (même poids, ordre tiré au hasard) ---------- */
+.portes { width: min(100%, 46rem); display: grid; grid-auto-rows: 1fr; gap: 0.75rem; }
+@media (min-width: 40rem) { .portes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60rem) { .portes { width: min(100%, 56rem); } }
+.porte {
+  cursor: pointer; text-align: left;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: center; gap: 0.2rem 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--rayon);
+  /* braise allumée : la braise s'éclaire vers le haut, comme un voyant */
+  border: 1px solid var(--ambre);
+  background: linear-gradient(180deg, var(--ambre) 0%, var(--braise) 60%);
+  color: var(--noir);
+  box-shadow: var(--ombre), inset 0 1px 0 rgb(243 230 216 / 0.55), inset 0 -2px 0 rgb(7 4 3 / 0.15);
+  transition: border-color 0.3s var(--sortie), filter 0.3s var(--sortie), translate 0.3s var(--sortie);
+}
+.porte-icone {
+  grid-row: span 2;
+  width: 1.6rem; height: 1.6rem;
+  fill: none; stroke: var(--noir); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.porte strong { font-weight: 520; line-height: 1.25; }
+.porte span { color: rgb(7 4 3 / 0.78); font-size: var(--t-s); }
+.porte:hover { filter: brightness(1.06); translate: 0 -2px; }
+.porte[aria-pressed="true"] { background: var(--creme); border-color: var(--creme); box-shadow: var(--ombre); }
+/* sur la braise, les portes passent en nuit */
+
+/* ---------- Fiche de panne (exemple) ---------- */
+.fiche {
+  width: min(100%, 34rem);
+  padding: var(--e-3);
+  border-radius: var(--rayon);
+  border: 1px solid var(--filet);
+  background: linear-gradient(180deg, var(--noir-3), var(--noir-2));
+  box-shadow: var(--ombre), inset 0 1px 0 rgb(243 230 216 / 0.07);
+}
+.fiche-tete { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-2); flex-wrap: wrap; }
+.fiche h3 { font-size: 1.25rem; font-weight: 520; letter-spacing: -0.01em; line-height: 1.2; }
+.etiquette-exemple {
+  font-size: var(--t-xs); color: var(--texte-2);
+  padding: 0.15rem 0.6rem; border: 1px dashed var(--filet-fort); border-radius: var(--rayon-pilule);
+}
+.symptome { margin-top: var(--e-2); color: var(--texte-2); font-size: var(--t-s); }
+.symptome em { color: var(--texte); font-style: normal; font-weight: 500; }
+.fiche-lignes { margin-top: var(--e-3); display: grid; }
+.ligne {
+  /* tableaux en lignes zébrées : pas de filet, une ligne sur deux voilée de crème */
+  display: grid; grid-template-columns: 9rem 1fr; gap: var(--e-2);
+  padding: 0.8rem 0.75rem; border-radius: 0.6rem;
+  font-size: var(--t-s);
+}
+.ligne:nth-child(odd) { background: var(--zebre); }
+.ligne dt { color: var(--texte-2); }
+.ligne dd { font-weight: 450; }
+.ligne-verdict dd { color: var(--braise); }
+@media (max-width: 26rem) { .ligne { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* ---------- Le trajet : une route verticale relie le corps de page, chaque arrêt est une étape ---------- */
+.trajet { padding-block: var(--e-6); }
+.arrets {
+  list-style: none; margin: 0 auto; padding: 0 0 0 2.75rem;
+  max-width: 52rem; position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-6);
+}
+.arrets::before {
+  content: ""; position: absolute; left: 0.75rem; top: 0.6rem; bottom: 2rem; width: 2px;
+  background: linear-gradient(var(--braise), rgb(255 106 26 / 0.35));
+}
+.arret { position: relative; min-width: 0; display: grid; gap: var(--e-3); justify-items: start; text-align: left; }
+.arret::before {
+  content: ""; position: absolute; left: calc(-2.75rem + 0.75rem - 0.5rem + 1px); top: 0.45rem;
+  width: 1rem; height: 1rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--creme), var(--ambre) 55%, var(--braise));
+  box-shadow: 0 0 0 6px var(--noir);
+}
+.arret h2, .prudence h2, .trajet > h2 { font-size: var(--t-l); max-width: 24ch; }
+.arret-texte { color: var(--texte-2); max-width: 34rem; }
+.arret .fiche, .arret .echange, .arret .reponses, .arret .comparatif { margin: 0; width: 100%; }
+.arret.choix {
+  /* le choix : panneau nuit bordé de braise ; les deux portes y sont les seuls aplats lumineux */
+  padding: var(--e-4) var(--e-3);
+  border-radius: var(--rayon);
+  border: 1px solid var(--braise);
+  background: var(--noir-3);
+  box-shadow: var(--ombre);
+  scroll-margin-top: var(--e-2);
+}
+
+/* ---------- Trois questions ---------- */
+.echange {
+  list-style: none; padding: 0;
+  width: min(100%, 30rem);
+  display: grid; gap: var(--e-2);
+  text-align: left;
+}
+.echange li { display: grid; gap: 0.4rem; }
+.question {
+  justify-self: start; max-width: 85%;
+  padding: 0.7rem 1rem; border-radius: 1rem 1rem 1rem 0.3rem;
+  background: var(--verre); border: 1px solid var(--filet);
+}
+.reponse {
+  justify-self: end;
+  padding: 0.55rem 1rem; border-radius: 1rem 1rem 0.3rem 1rem;
+  background: var(--braise); color: var(--noir); font-weight: 500;
+}
+
+/* ---------- Pourquoi pas ChatGPT ---------- */
+.difference-intro { color: var(--texte-2); }
+.question-commune { display: grid; justify-items: start; gap: var(--e-1); }
+.question-commune .question { max-width: min(100%, 32rem); }
+.reponses {
+  width: min(100%, 52rem);
+  display: grid; gap: var(--e-2);
+  text-align: left;
+}
+@media (min-width: 44rem) {
+  /* les deux cartes partagent leurs rangées : les témoins s'alignent ligne à ligne */
+  .reponses { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; column-gap: var(--e-2); row-gap: 0; }
+  .reponse-carte { grid-row: span 3; grid-template-rows: subgrid; }
+}
+.reponse-carte {
+  display: grid; align-content: start; gap: var(--e-2);
+  padding: var(--e-3);
+  border-radius: var(--rayon);
+  border: 1px solid var(--filet);
+}
+.extrait .etiquette-exemple { display: inline-block; margin: 0 0.4rem 0.4rem 0; }
+.reponse-carte h3 { margin: 0; font-size: 1.25rem; font-weight: 520; letter-spacing: -0.01em; line-height: 1.2; }
+.extrait { color: var(--texte-2); font-size: var(--t-s); }
+.reponse-generale { background: var(--verre); }
+.reponse-diageo {
+  background: linear-gradient(180deg, var(--noir-3), var(--noir-2));
+  border-color: var(--filet-fort);
+  box-shadow: var(--ombre), inset 0 1px 0 rgb(243 230 216 / 0.07);
+}
+.reponse-diageo .extrait { color: var(--texte); }
+
+/* les témoins du tableau de bord : éteints d'un côté, allumés de l'autre */
+.temoins { list-style: none; margin: 0; padding: 0; display: grid; }
+.temoins li {
+  display: grid; grid-template-columns: auto 5.5rem 1fr; align-items: center; gap: 0.75rem;
+  padding: 0.7rem 0.75rem; border-radius: 0.6rem;
+  font-size: var(--t-s);
+}
+.temoins li:nth-child(odd) { background: var(--zebre); }
+.temoin {
+  width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  background: var(--noir-3);
+  border: 1px solid var(--filet-fort);
+}
+.temoin-allume {
+  background: radial-gradient(circle at 35% 35%, var(--texte), var(--ambre) 55%, var(--braise));
+  border-color: transparent;
+}
+.temoin-nom { color: var(--texte-3); }
+.reponse-generale .temoin-valeur { color: var(--texte-2); }
+.reponse-diageo .temoin-nom { color: var(--texte-2); }
+.reponse-diageo .temoin-valeur { color: var(--texte); font-weight: 450; }
+@media (max-width: 24rem) { .temoins li { grid-template-columns: auto 1fr; } .temoin-valeur { grid-column: 2; } }
+
+/* ---------- Comparatif et choix (test E6) ---------- */
+.choix-intro { color: var(--texte-2); }
+.comparatif {
+  display: block;
+  width: min(100%, 52rem);
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--t-s);
+}
+.comparatif thead, .comparatif tbody, .comparatif tfoot { display: block; }
+.comparatif tr {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem var(--e-2);
+  padding: 0.85rem 0.75rem; border-radius: 0.6rem;
+}
+.comparatif tbody tr:nth-child(odd) { background: var(--zebre); }
+.comparatif thead tr { padding-block: 0 0.85rem; }
+.comparatif tfoot tr { padding-block: var(--e-3) 0; }
+.comparatif th, .comparatif td { display: block; padding: 0; }
+.comparatif .vide { display: none; }
+.comparatif th[scope="row"] { grid-column: 1 / -1; color: var(--texte-3); font-weight: 400; font-size: var(--t-xs); }
+.comparatif thead th { font-weight: 520; font-size: var(--t-m); color: var(--texte); }
+.comparatif thead th.c { padding-bottom: 0.5rem; border-bottom: 2px solid var(--braise); }
+.porte-table { width: 100%; height: 100%; grid-template-columns: 1fr; text-align: center; padding: 0.9rem 1rem; }
+@media (max-width: 48rem) {
+  /* sur mobile, les deux portes du comparatif s'empilent en pleine largeur */
+  .comparatif tfoot tr { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+@media (min-width: 48rem) {
+  .comparatif tr { grid-template-columns: 11rem 1fr 1fr; align-items: baseline; }
+  .comparatif .vide { display: block; }
+  .comparatif th[scope="row"] { grid-column: auto; font-size: var(--t-s); }
+  .comparatif tfoot tr { align-items: stretch; }
+}
+
+/* ---------- Suite du choix : pas encore ouvert, puis email ---------- */
+.suite {
+  --texte: var(--creme); --texte-2: rgb(243 230 216 / 0.74); --texte-3: rgb(243 230 216 / 0.56);
+  --filet: rgb(243 230 216 / 0.14); --filet-fort: rgb(243 230 216 / 0.3);
+  color: var(--texte);
+}
+.suite :focus-visible { outline-color: var(--creme); }
+.hero + .suite { margin-block: 0 var(--e-4); }
+.suite:not([hidden]) {
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  display: grid; gap: var(--e-2);
+  padding: var(--e-3);
+  border-radius: var(--rayon);
+  border: 1px solid var(--braise);
+  background: var(--noir-3);
+  box-shadow: var(--ombre);
+  text-align: left;
+  scroll-margin: var(--e-4);
+}
+.rappel { color: var(--texte-2); font-size: var(--t-s); }
+.suite-titre { font-size: var(--t-l); font-weight: 420; letter-spacing: -0.02em; line-height: 1.15; }
+form:not([hidden]) { display: grid; gap: var(--e-1); }
+label { font-size: var(--t-s); }
+.champ-ligne { display: flex; gap: var(--e-1); flex-wrap: wrap; }
+input[type="email"] {
+  flex: 1 1 14rem; min-width: 0;
+  font: inherit; color: var(--texte); caret-color: var(--braise);
+  padding: 0.85rem 1rem; border-radius: var(--rayon-pilule);
+  border: 1px solid var(--filet-fort); background: rgb(7 4 3 / 0.5);
+}
+input[type="email"]::placeholder { color: var(--texte-3); }
+form button {
+  font-weight: 540; cursor: pointer;
+  padding: 0.85rem 1.4rem; border: 0; border-radius: var(--rayon-pilule);
+  background: var(--braise); color: var(--noir);
+}
+.mention { font-size: var(--t-xs); color: var(--texte-2); }
+.merci:not([hidden]) { display: grid; gap: var(--e-1); }
+.merci p:last-child { color: var(--texte-2); }
+
+/* ---------- Prudence et questions ---------- */
+.prudence {
+  display: grid; justify-items: center; text-align: center; gap: var(--e-2);
+  padding-block: var(--e-6);
+  border-top: 1px solid var(--filet);
+}
+.prudence > p { max-width: var(--mesure); color: var(--texte-2); }
+.faq { width: min(100%, 40rem); margin-top: var(--e-3); text-align: left; display: grid; }
+.faq div { padding-block: var(--e-2); border-top: 1px solid var(--filet); display: grid; gap: 0.3rem; }
+.faq dt { font-weight: 500; }
+.faq dd { color: var(--texte-2); font-size: var(--t-s); }
+
+/* ---------- Pied ---------- */
+.pied {
+  padding: var(--e-4) var(--e-3);
+  border-top: 1px solid var(--filet);
+  color: var(--texte-2); font-size: var(--t-xs); text-align: center;
+}
+
+/* ---------- Panneau de mesures (?mesures, pour le jury) ---------- */
+.mesures:not([hidden]) {
+  position: fixed; right: var(--e-2); bottom: var(--e-2); z-index: 10;
+  width: min(calc(100% - 2rem), 20rem);
+  padding: var(--e-2);
+  border-radius: 1rem;
+  border: 1px solid var(--filet-fort);
+  background: rgb(7 4 3 / 0.96);
+  box-shadow: var(--ombre);
+  font-size: var(--t-xs);
+  display: grid; gap: 0.6rem;
+}
+.mesures h2 { font-size: var(--t-xs); font-weight: 560; letter-spacing: 0; color: var(--braise); }
+.mesures dl { display: grid; }
+.mesures dl div { display: flex; justify-content: space-between; gap: var(--e-2); padding-block: 0.3rem; border-top: 1px solid var(--filet); }
+.mesures dt { color: var(--texte-2); }
+.mesures dt small { display: block; color: var(--texte-3); font-size: var(--t-xs); }
+.mesures dd { font-variant-numeric: tabular-nums; font-weight: 500; }
+.mesures .m-cle dd { color: var(--braise); font-size: var(--t-s); }
+.mesures button {
+  justify-self: start; cursor: pointer;
+  padding: 0.35rem 0.8rem; border-radius: var(--rayon-pilule);
+  border: 1px solid var(--filet-fort); background: transparent; font-size: var(--t-xs);
+}
+
+/* ---------- Mouvement « s'allumer » (mouvement.js ; sans lui, tout reste allumé) ---------- */
+.mouvement-pret .arrets::before { background: rgb(255 106 26 / 0.3); }
+.mouvement-pret .arrets::after {
+  content: ""; position: absolute; left: 0.75rem; top: 0.6rem; width: 2px;
+  height: calc((100% - 2.6rem) * var(--route, 0));
+  background: linear-gradient(var(--braise), var(--ambre));
+}
+.mouvement-pret .arret:not(.allume) > :not(.fiche) { opacity: 0.25; filter: blur(3px); translate: 0 0.75rem; }
+.mouvement-pret .arret:not(.allume)::before { background: var(--noir-3); box-shadow: 0 0 0 6px var(--noir), inset 0 0 0 1px var(--filet-fort); }
+.mouvement-pret .arret > * { transition: opacity 0.7s var(--sortie), filter 0.7s var(--sortie), translate 0.7s var(--sortie); }
+.mouvement-pret .arret.allume::before { animation: borne 0.9s var(--sortie); }
+@keyframes borne {
+  0% { scale: 0.6; box-shadow: 0 0 0 6px var(--noir), 0 0 0 6px rgb(255 106 26 / 0.6); }
+  60% { scale: 1.25; box-shadow: 0 0 0 6px var(--noir), 0 0 0 16px rgb(255 106 26 / 0); }
+  100% { scale: 1; box-shadow: 0 0 0 6px var(--noir); }
+}
+
+/* la fiche s'imprime ligne à ligne */
+.mouvement-pret .fiche:not(.allume) .ligne, .mouvement-pret .fiche:not(.allume) .symptome { opacity: 0; translate: -0.5rem 0; }
+.mouvement-pret .fiche .ligne, .mouvement-pret .fiche .symptome { transition: opacity 0.5s var(--sortie), translate 0.5s var(--sortie); }
+.mouvement-pret .fiche .ligne:nth-child(1) { transition-delay: 0.1s; }
+.mouvement-pret .fiche .ligne:nth-child(2) { transition-delay: 0.2s; }
+.mouvement-pret .fiche .ligne:nth-child(3) { transition-delay: 0.3s; }
+.mouvement-pret .fiche .ligne:nth-child(4) { transition-delay: 0.4s; }
+.mouvement-pret .fiche .ligne:nth-child(5) { transition-delay: 0.5s; }
+
+/* les témoins de Diageo s'allument un par un */
+.mouvement-pret .reponse-diageo:not(.allume) .temoin-allume { background: var(--noir-3); border-color: var(--filet-fort); }
+.mouvement-pret .reponse-diageo .temoin-allume { transition: background 0.4s var(--sortie), border-color 0.4s var(--sortie); }
+.mouvement-pret .reponse-diageo li:nth-child(1) .temoin-allume { transition-delay: 0.15s; }
+.mouvement-pret .reponse-diageo li:nth-child(2) .temoin-allume { transition-delay: 0.35s; }
+.mouvement-pret .reponse-diageo li:nth-child(3) .temoin-allume { transition-delay: 0.55s; }
+.mouvement-pret .reponse-diageo li:nth-child(4) .temoin-allume { transition-delay: 0.75s; }
+
+/* déjà à l'écran au chargement : allumé d'emblée */
+.mouvement-pret .sans-transition, .mouvement-pret .sans-transition *, .mouvement-pret .sans-transition.arret::before { transition: none; animation: none; }
+
+.porte:active { translate: 0 0; scale: 0.98; }
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-image { animation: none; }
+  .porte, .nav-action { transition: none; }
+  .porte:active { scale: 1; }
+}
